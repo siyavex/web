@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سيافكس | موقع مراقبة التهديدات الأمنية</title>
+<meta name="description" content="سيافكس SIYAVEX — موقع مراقبة التهديدات الأمنية | Security Threat Monitoring Portal">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Language gate -->
+<div id="lang-gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <div class="gate-logo gate-logo-full">
+      <img src="logo-name.png" alt="سيافكس SIYAVEX">
+    </div>
+    <h1 id="gate-title">اختر لغة البداية <span>·</span> Choose your language</h1>
+    <p>يمكنك تغيير اللغة في أي وقت من الشريط العلوي<br>You can switch language anytime from the top bar</p>
+    <div class="gate-btns">
+      <button class="btn btn-primary" data-pick="ar">العربية</button>
+      <button class="btn btn-ghost" data-pick="en">English</button>
+    </div>
+  </div>
+</div>
+
+<div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="#top" class="brand">
+      <img src="logo-mark.png" alt="" width="58" height="46">
+      <span data-i18n="brand"> SIYAVEX| سيافكس</span>
+    </a>
+    <nav class="links" id="links">
+      <a href="#about" data-i18n="nav_about"></a>
+      <a href="#dashboard" data-i18n="nav_dashboard"></a>
+      <a href="#tools" data-i18n="nav_tools"></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">EN</button>
+      <button class="lang-toggle" id="login-btn" type="button"></button>
+      <span class="user-chip" id="user-chip" hidden><i class="sev low"></i><b id="user-name" class="mono"></b><button class="mini" id="logout-btn" type="button"></button></span>
+      <a href="#tools" class="btn btn-primary btn-sm" data-i18n="nav_try"></a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text reveal">
+      <span class="pill"><i class="dot"></i><span data-i18n="hero_badge"></span></span>
+      <h1 data-i18n="hero_title"></h1>
+      <p class="lead" data-i18n="hero_sub"></p>
+      <div class="cta-row">
+        <a href="#dashboard" class="btn btn-primary" data-i18n="hero_cta1"></a>
+        <a href="#tools" class="btn btn-ghost" data-i18n="hero_cta2"></a>
+      </div>
+    </div>
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <img class="lock" src="logo-mark.png" alt="">
+      <div class="float f1"><i class="sev high"></i><span class="mono">192.0.2.44 · BRUTE-FORCE</span></div>
+      <div class="float f2"><i class="sev low"></i><span class="mono">TLS OK · 443</span></div>
+      <div class="float f3"><i class="sev med"></i><span class="mono">PORT SCAN · 22,80</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT (brief) -->
+<section id="about" class="section about">
+  <div class="container">
+    <div class="about-box reveal">
+      <span class="tag" data-i18n="about_tag"></span>
+      <p data-i18n="about_brief"></p>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section">
+  <div class="container">
+    <div class="head reveal"><span class="tag" data-i18n="dash_tag"></span><h2 data-i18n="dash_title"></h2><p class="sub" data-i18n="dash_sub"></p></div>
+    <div class="dash reveal">
+      <div class="dash-top">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="live"><i class="dot"></i><span data-i18n="d_live"></span></span>
+      </div>
+      <div class="alert-banner" id="alert-banner" role="alert" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22zm1 15h-2v-2h2zm0-4h-2V9h2z"/></svg>
+        <span id="alert-text"></span>
+        <button class="mini" id="alert-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span data-i18n="d_threats"></span><b id="k-threats">0</b></div>
+        <div class="kpi"><span data-i18n="d_alerts"></span><b id="k-alerts">0</b></div>
+        <div class="kpi"><span data-i18n="d_blocked"></span><b id="k-blocked">0</b></div>
+        <div class="kpi"><span data-i18n="d_risk"></span><b id="k-risk" class="risk">—</b></div>
+      </div>
+      <div class="dash-body">
+        <div class="chart-box">
+          <h4 data-i18n="d_chart"></h4>
+          <canvas id="chart" height="230"></canvas>
+          <div class="legend"><span><i class="sev low"></i><em data-i18n="sev_low"></em></span><span><i class="sev med"></i><em data-i18n="sev_med"></em></span><span><i class="sev high"></i><em data-i18n="sev_high"></em></span></div>
+        </div>
+        <div class="feed-box">
+          <h4 data-i18n="d_feed"></h4>
+          <ul id="feed" class="feed"></ul>
+        </div>
+      </div>
+      <div class="dash-body row2b">
+        <div class="chart-box">
+          <h4 data-i18n="d_sev"></h4>
+          <div class="bars" id="sev-bars"></div>
+        </div>
+        <div class="feed-box">
+          <h4 data-i18n="d_top"></h4>
+          <table class="tbl">
+            <thead><tr><th data-i18n="d_ip"></th><th data-i18n="d_type"></th><th data-i18n="d_hits"></th></tr></thead>
+            <tbody id="top-src"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="dash-body login-log" id="login-log">
+        <div class="chart-box">
+          <div class="ll-head">
+            <h4 data-i18n="ll_title"></h4>
+            <div class="ll-stats">
+              <span><em data-i18n="ll_failed"></em><b id="ll-failed">0</b></span>
+              <span><em data-i18n="ll_blocked"></em><b id="ll-blocked">0</b></span>
+              <span><em data-i18n="ll_last"></em><b id="ll-last" class="mono">—</b></span>
+              <button class="mini" id="ll-clear" type="button" hidden data-i18n="ll_clear"></button>
+            </div>
+          </div>
+          <table class="tbl">
+            <thead><tr><th data-i18n="ll_time"></th><th data-i18n="ll_user"></th><th data-i18n="ll_result"></th><th data-i18n="ll_streak"></th></tr></thead>
+            <tbody id="ll-body"></tbody>
+          </table>
+          <p class="empty" id="ll-empty" data-i18n="ll_empty"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="section alt">
+  <div class="container">
+    <div class="head reveal"><span class="tag" data-i18n="tools_tag"></span><h2 data-i18n="tools_title"></h2><p class="sub" data-i18n="tools_sub"></p></div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="nmap" data-i18n="tab1"></button>
+      <button class="tab" role="tab" data-tab="url" data-i18n="tab2"></button>
+    </div>
+
+    <!-- Tool 1: Nmap builder -->
+    <div class="tool active" id="tool-nmap">
+      <div class="tool-grid">
+        <form class="form" id="nmap-form" autocomplete="off" novalidate>
+          <h3 data-i18n="n_title"></h3>
+          <label><span data-i18n="n_target"></span>
+            <input id="n-target" class="mono" type="text" value="scanme.nmap.org" maxlength="100" spellcheck="false">
+          </label>
+          <small id="n-target-err" class="err" hidden></small>
+          <label><span data-i18n="n_scan"></span>
+            <select id="n-scan">
+              <option value="-sS" data-i18n="n_sS"></option>
+              <option value="-sT" data-i18n="n_sT"></option>
+              <option value="-sU" data-i18n="n_sU"></option>
+              <option value="-sV" data-i18n="n_sV"></option>
+              <option value="-sn" data-i18n="n_sn"></option>
+            </select>
+          </label>
+          <div class="row2">
+            <label><span data-i18n="n_ports"></span>
+              <select id="n-ports">
+                <option value="default" data-i18n="n_p_def"></option>
+                <option value="-F" data-i18n="n_p_fast"></option>
+                <option value="-p-" data-i18n="n_p_all"></option>
+                <option value="custom" data-i18n="n_p_cus"></option>
+              </select>
+            </label>
+            <label><span data-i18n="n_timing"></span>
+              <select id="n-timing">
+                <option value="-T2" data-i18n="n_t2"></option>
+                <option value="-T3" selected data-i18n="n_t3"></option>
+                <option value="-T4" data-i18n="n_t4"></option>
+              </select>
+            </label>
+          </div>
+          <label id="n-custom-wrap" hidden><span data-i18n="n_custom"></span>
+            <input id="n-custom" class="mono" type="text" value="22,80,443" maxlength="50" spellcheck="false">
+          </label>
+          <fieldset>
+            <legend data-i18n="n_opts"></legend>
+            <label class="check"><input type="checkbox" id="o-sv"><span data-i18n="n_o_sv"></span></label>
+            <label class="check"><input type="checkbox" id="o-os"><span data-i18n="n_o_os"></span></label>
+            <label class="check"><input type="checkbox" id="o-a"><span data-i18n="n_o_a"></span></label>
+            <label class="check"><input type="checkbox" id="o-pn"><span data-i18n="n_o_pn"></span></label>
+            <label class="check"><input type="checkbox" id="o-v"><span data-i18n="n_o_v"></span></label>
+          </fieldset>
+        </form>
+
+        <div class="out">
+          <div class="term">
+            <div class="term-bar"><span class="mono">nmap</span>
+              <button class="mini" id="n-copy" type="button" data-i18n="n_copy"></button>
+            </div>
+            <pre class="mono cmd" id="n-cmd" dir="ltr"></pre>
+          </div>
+          <h4 data-i18n="n_explain"></h4>
+          <ul class="explain" id="n-explain"></ul>
+          <div class="sim-bar">
+            <button class="btn btn-primary btn-sm" id="n-sim" type="button" data-i18n="n_sim"></button>
+          </div>
+          <pre class="mono sim" id="n-out" dir="ltr" hidden></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool 2: URL analyzer -->
+    <div class="tool" id="tool-url">
+      <div class="tool-grid">
+        <form class="form" id="url-form" autocomplete="off" novalidate>
+          <h3 data-i18n="u_title"></h3>
+          <p class="hint" data-i18n="u_hint"></p>
+          <label><span data-i18n="u_label"></span>
+            <input id="u-input" class="mono" type="text" placeholder="https://example.com/login" maxlength="500" spellcheck="false" dir="ltr">
+          </label>
+          <button class="btn btn-primary" type="submit" data-i18n="u_btn"></button>
+          <div class="samples">
+            <span data-i18n="u_samples"></span>
+            <button type="button" class="mini" data-sample="http://paypa1-secure-login.verify-account.xyz/update?id=1%2F">sample 1</button>
+            <button type="button" class="mini" data-sample="https://www.wikipedia.org">sample 2</button>
+            <button type="button" class="mini" data-sample="http://192.168.4.7:8080/bank/login@evil.tk">sample 3</button>
+          </div>
+        </form>
+        <div class="out">
+          <div class="verdict" id="u-verdict" hidden>
+            <div class="gauge"><div class="gauge-fill" id="u-gauge"></div></div>
+            <div><span class="sev-badge" id="u-badge"></span><b id="u-score"></b></div>
+          </div>
+          <div class="rep" id="u-rep" hidden></div>
+          <ul class="explain" id="u-list"></ul>
+          <p class="empty" id="u-empty" data-i18n="u_empty"></p>
+          <p class="net-note" id="u-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Auth modal -->
+<div id="auth" class="gate hide" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="gate-card auth-card">
+    <button class="auth-x" id="auth-x" type="button" aria-label="Close">×</button>
+    <div class="gate-logo">
+      <img src="logo-mark.png" alt="" width="96" height="76">
+    </div>
+    <h2 id="auth-title"></h2>
+    <div class="tabs">
+      <button class="atab active" type="button" data-auth="login" id="atab-login"></button>
+      <button class="atab" type="button" data-auth="reg" id="atab-reg"></button>
+    </div>
+    <form class="form" id="auth-form" autocomplete="off" novalidate>
+      <label><span id="a-user-l"></span>
+        <input id="a-user" class="mono" type="text" maxlength="24" spellcheck="false" autocomplete="username" dir="ltr">
+      </label>
+      <label><span id="a-pass-l"></span>
+        <input id="a-pass" type="password" maxlength="64" autocomplete="current-password" dir="ltr">
+      </label>
+      <label id="a-confirm-wrap" hidden><span id="a-confirm-l"></span>
+        <input id="a-confirm" type="password" maxlength="64" autocomplete="new-password" dir="ltr">
+      </label>
+      <label id="a-phone-wrap" hidden><span id="a-phone-l"></span>
+        <input id="a-phone" type="tel" maxlength="16" placeholder="+9665XXXXXXXX" autocomplete="tel" dir="ltr">
+        <small class="hint-s" id="a-phone-h"></small>
+      </label>
+      <div class="otp-note" id="otp-note" hidden></div>
+      <label id="a-otp-wrap" hidden><span id="a-otp-l"></span>
+        <input id="a-otp" class="mono" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" spellcheck="false">
+      </label>
+      <button class="mini" id="a-resend" type="button" hidden></button>
+      <small id="a-msg" class="err" role="alert" hidden></small>
+      <button class="btn btn-primary" type="submit" id="a-submit"></button>
+    </form>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="container foot-in">
+    <span class="brand small"><img src="logo-mark.png" alt="" width="38" height="30"><span data-i18n="brand">SIYAVEX| سيافكس</span></span>
+    <span><span data-i18n="foot"></span> · <span data-i18n="m1"></span> · <span data-i18n="m2"></span> · <span data-i18n="m3"></span></span>
+  </div>
+</footer>
+
+<script>window.CYBER_API = "https://cyber-api.allahseesyoumimi.workers.dev";</script>
+<script src="script.js"></script>
+</body>
+</html>
