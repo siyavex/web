@@ -91,7 +91,8 @@ const I18N = {
     end_p1:'قدّم هذا التقرير مشروع «موقع مركز مراقبة التهديدات السيبرانية»، وعرض المشكلة التي يعالجها والمتمثلة في صعوبة اكتشاف التهديدات السيبرانية ومتابعتها بشكل مستمر، وبيّن كيف يسهم الموقع في حلها عبر لوحة تحكم موحدة وتحليل للسجلات وفحص للمؤشرات وتنبيهات وتقارير أمنية.',
     end_p2:'كما استعرض الفئات المستفيدة من المشروع، وأبرز مميزاته، ورؤيته المستقبلية نحو منصة متكاملة تعتمد على الذكاء الاصطناعي والمراقبة اللحظية والتكامل مع أدوات الأمن السيبراني. ونأمل أن يشكّل المشروع خطوة عملية نحو رفع الوعي الأمني وتسهيل رصد التهديدات والاستجابة لها.',
     team_h:'أعضاء الفريق', m1:'وجدان راجح', m2:'شموخ القرشي', m3:'نوف الجريبي',
-    foot:' موقع مراقبة التهديدات الأمنية'
+    foot:' موقع مراقبة التهديدات الأمنية',
+    foot_contact:'للتواصل عبر البريد الإلكتروني:'
   },
   en: {
     brand:'SIYAVEX',
@@ -182,7 +183,8 @@ const I18N = {
     end_p1:'This report presented the "Cyber Threat Monitoring Center Website", the problem it addresses — the difficulty of detecting and continuously following cyber threats — and how the site helps solve it through a unified dashboard, log analysis, indicator checks, alerts and security reports.',
     end_p2:'It also covered the beneficiaries, key features, and a future vision toward a complete platform built on AI, real-time monitoring and integration with cybersecurity tools. We hope the project is a practical step toward raising security awareness and making threats easier to detect and respond to.',
     team_h:'Team Members', m1:'Wejdan Rajeh', m2:'Shumoukh Al-Qurashi', m3:'Nouf Al-Juraibi',
-    foot:'Security Threat Monitoring Portal'
+    foot:'Security Threat Monitoring Portal',
+    foot_contact:'Contact us by email:'
   }
 };
 
@@ -949,3 +951,4 @@ applyLang(saved === 'en' ? 'en' : 'ar', false);
   } catch (e) { /* no backend: local mode */ }
   renderRep(lastUrlResult);
 })();
+
